@@ -1,4 +1,4 @@
-﻿name: CI/CD Landing Esteban
+﻿name: CI/CD Landing Clara Fernandez
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
   packages: write
 
 env:
-  IMAGE_NAME: ghcr.io/beapolo-code/trabajo-en-clase-tend
+  IMAGE_NAME: ghcr.io/claraluzfernandez97/supletorioclara
 
 jobs:
   build-and-push:
@@ -33,7 +33,7 @@ jobs:
       - name: Verificar sintaxis de la app
         run: python -m compileall app.py
 
-      - name: Iniciar sesiÃ³n en GHCR
+      - name: Iniciar sesión en GHCR
         uses: docker/login-action@v3
         with:
           registry: ghcr.io
@@ -69,4 +69,4 @@ jobs:
           script: |
             echo "Desplegando los servicios"
             cd ~/python
-            docker pull ghcr.io/claraluzfernandez97/supletorioclara:latest
+            docker pull ${{ env.IMAGE_NAME }}:latest
