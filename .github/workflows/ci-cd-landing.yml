@@ -69,5 +69,4 @@ jobs:
           script: |
             echo "Desplegando los servicios"
             cd ~/python
-            docker pull ghcr.io/beapolo-code/trabajo-en-clase-tend:9692f256bb2a6c5b534125318e0bf8b2561cb633
-            docker stack deploy -c stack.yml cuartoa
+            docker pull ghcr.io/claraluzfernandez97/supletorioclara:latest
